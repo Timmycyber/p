@@ -1,0 +1,1295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Timothy Debo — Product Manager & QA Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #0a0a0a;
+    --white: #f5f4f0;
+    --mid: #888;
+    --border: rgba(0,0,0,0.12);
+    --border-w: rgba(255,255,255,0.12);
+    --serif: 'DM Serif Display', Georgia, serif;
+    --sans: 'Instrument Sans', sans-serif;
+    --mono: 'DM Mono', monospace;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--white);
+    color: var(--black);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.25rem 3rem;
+    background: var(--black);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .nav-logo {
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    color: var(--white);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+  .nav-links {
+    display: flex; gap: 2.5rem; list-style: none;
+  }
+  .nav-links a {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.5);
+    text-decoration: none;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--white); }
+
+  /* HERO */
+  #hero {
+    background: var(--black);
+    color: var(--white);
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 8rem 3rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-label {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+
+  .hero-name {
+    font-family: var(--serif);
+    font-size: clamp(4rem, 10vw, 9rem);
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.35s forwards;
+  }
+
+  .hero-name em {
+    font-style: italic;
+    color: rgba(255,255,255,0.35);
+  }
+
+  .hero-tagline {
+    margin-top: 2.5rem;
+    font-size: 1rem;
+    color: rgba(255,255,255,0.5);
+    max-width: 480px;
+    line-height: 1.7;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.55s forwards;
+  }
+
+  .hero-bottom {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    margin-top: 4rem;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.7s forwards;
+  }
+
+  .hero-status {
+    display: flex; align-items: center; gap: 0.75rem;
+    font-family: var(--mono); font-size: 0.75rem;
+    color: rgba(255,255,255,0.4); letter-spacing: 0.1em;
+  }
+  .status-dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: #6fffb0;
+    box-shadow: 0 0 8px #6fffb0;
+    animation: pulse 2s infinite;
+  }
+
+  .hero-scroll {
+    font-family: var(--mono); font-size: 0.7rem;
+    color: rgba(255,255,255,0.25);
+    letter-spacing: 0.15em;
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    animation: scrollBounce 2s 1.5s ease-in-out infinite;
+  }
+
+  .hero-grid-decoration {
+    position: absolute; top: 0; right: 0; bottom: 0;
+    width: 45%;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+  }
+
+  .hero-number {
+    position: absolute; right: 3rem; top: 8rem;
+    font-family: var(--serif); font-size: 12rem;
+    color: rgba(255,255,255,0.03);
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  /* ABOUT */
+  #about {
+    background: var(--white);
+    padding: 7rem 3rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+
+  .section-eyebrow {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-bottom: 2rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .section-eyebrow::after {
+    content: '';
+    display: block;
+    height: 1px;
+    width: 3rem;
+    background: currentColor;
+  }
+
+  .about-heading {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  .about-right p {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: #333;
+    margin-bottom: 1.5rem;
+  }
+
+  .dual-role {
+    display: flex; gap: 1rem; margin-top: 2rem;
+  }
+  .role-tag {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.6rem 1.2rem;
+    border: 1px solid var(--black);
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: default;
+    transition: all 0.2s;
+  }
+  .role-tag:hover {
+    background: var(--black);
+    color: var(--white);
+  }
+  .role-tag .dot {
+    width: 5px; height: 5px; border-radius: 50%;
+    background: currentColor;
+  }
+
+  /* SKILLS */
+  #skills {
+    background: var(--black);
+    color: var(--white);
+    padding: 7rem 3rem;
+  }
+
+  #skills .section-eyebrow { color: rgba(255,255,255,0.35); }
+
+  .skills-header {
+    display: flex; align-items: baseline; justify-content: space-between;
+    margin-bottom: 4rem;
+  }
+  .skills-heading {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    line-height: 1.1;
+  }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .skill-cell {
+    background: var(--black);
+    padding: 2rem;
+    transition: background 0.2s;
+  }
+  .skill-cell:hover { background: #141414; }
+
+  .skill-cell-label {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.3);
+    margin-bottom: 1.25rem;
+  }
+
+  .skill-cell-title {
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+  }
+
+  .skill-tags {
+    display: flex; flex-wrap: wrap; gap: 0.5rem;
+  }
+  .skill-tag {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    padding: 0.3rem 0.65rem;
+    border: 1px solid rgba(255,255,255,0.15);
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 0.05em;
+  }
+
+  /* EXPERIENCE */
+  #experience {
+    background: var(--white);
+    padding: 7rem 3rem;
+  }
+
+  .exp-grid {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 5rem;
+    margin-top: 4rem;
+  }
+
+  .exp-sidebar {
+    position: sticky;
+    top: 5rem;
+    align-self: start;
+  }
+
+  .exp-filters {
+    display: flex; flex-direction: column; gap: 0.25rem;
+  }
+
+  .exp-filter-btn {
+    background: none; border: none; cursor: pointer;
+    padding: 0.6rem 0;
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--mid);
+    text-align: left;
+    border-bottom: 1px solid transparent;
+    transition: all 0.2s;
+  }
+
+  .exp-filter-btn.active, .exp-filter-btn:hover {
+    color: var(--black);
+    border-bottom-color: var(--black);
+  }
+
+  .exp-items { display: flex; flex-direction: column; gap: 0; }
+
+  .exp-item {
+    padding: 2.5rem 0;
+    border-bottom: 1px solid var(--border);
+    display: none;
+  }
+  .exp-item.visible { display: block; }
+  .exp-item:first-child { border-top: 1px solid var(--border); }
+
+  .exp-meta {
+    display: flex; align-items: baseline; justify-content: space-between;
+    margin-bottom: 0.5rem;
+  }
+  .exp-company {
+    font-family: var(--serif);
+    font-size: 1.35rem;
+  }
+  .exp-date {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--mid);
+    letter-spacing: 0.1em;
+  }
+  .exp-role {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-bottom: 1.25rem;
+  }
+  .exp-role span {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    padding: 0.25rem 0.6rem;
+    border: 1px solid currentColor;
+  }
+  .exp-bullets {
+    list-style: none;
+    display: flex; flex-direction: column; gap: 0.75rem;
+  }
+  .exp-bullets li {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: #333;
+    padding-left: 1.2rem;
+    position: relative;
+  }
+  .exp-bullets li::before {
+    content: '→';
+    position: absolute; left: 0;
+    color: var(--mid);
+    font-size: 0.75rem;
+  }
+  .exp-tools {
+    display: flex; flex-wrap: wrap; gap: 0.4rem;
+    margin-top: 1.25rem;
+  }
+  .exp-tool {
+    font-family: var(--mono);
+    font-size: 0.62rem;
+    padding: 0.2rem 0.5rem;
+    background: #f0efe9;
+    letter-spacing: 0.05em;
+  }
+
+  /* PROJECTS */
+  #projects {
+    background: var(--black);
+    color: var(--white);
+    padding: 7rem 3rem;
+  }
+  #projects .section-eyebrow { color: rgba(255,255,255,0.35); }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    background: rgba(255,255,255,0.1);
+    margin-top: 4rem;
+  }
+
+  .project-card {
+    background: var(--black);
+    padding: 2.5rem;
+    transition: background 0.25s;
+    cursor: default;
+    position: relative;
+    overflow: hidden;
+  }
+  .project-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--white);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+  }
+  .project-card:hover { background: #111; }
+  .project-card:hover::before { transform: scaleX(1); }
+
+  .project-number {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    color: rgba(255,255,255,0.2);
+    letter-spacing: 0.1em;
+    margin-bottom: 1.5rem;
+  }
+  .project-title {
+    font-family: var(--serif);
+    font-size: 1.35rem;
+    margin-bottom: 1rem;
+    line-height: 1.2;
+  }
+  .project-desc {
+    font-size: 0.88rem;
+    line-height: 1.65;
+    color: rgba(255,255,255,0.5);
+  }
+  .project-tags {
+    display: flex; flex-wrap: wrap; gap: 0.4rem;
+    margin-top: 1.5rem;
+  }
+  .project-tag {
+    font-family: var(--mono);
+    font-size: 0.6rem;
+    padding: 0.2rem 0.5rem;
+    border: 1px solid rgba(255,255,255,0.15);
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 0.05em;
+  }
+
+  .project-card {
+    cursor: pointer !important;
+  }
+  .project-card-cta {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    margin-top: 1.75rem;
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.3);
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+    padding-bottom: 0.2rem;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .project-card:hover .project-card-cta {
+    color: var(--white);
+    border-color: var(--white);
+  }
+
+  /* MODAL */
+  .modal-overlay {
+    display: none;
+    position: fixed; inset: 0; z-index: 200;
+    background: rgba(0,0,0,0.85);
+    align-items: center; justify-content: center;
+    padding: 2rem;
+  }
+  .modal-overlay.open { display: flex; }
+
+  .modal {
+    background: var(--white);
+    color: var(--black);
+    max-width: 680px; width: 100%;
+    max-height: 85vh;
+    overflow-y: auto;
+    position: relative;
+    animation: modalIn 0.3s ease;
+  }
+
+  @keyframes modalIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .modal-header {
+    background: var(--black);
+    color: var(--white);
+    padding: 2.5rem;
+    position: relative;
+  }
+  .modal-number {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    color: rgba(255,255,255,0.3);
+    margin-bottom: 0.75rem;
+  }
+  .modal-title {
+    font-family: var(--serif);
+    font-size: 2rem;
+    line-height: 1.1;
+  }
+  .modal-close {
+    position: absolute; top: 1.5rem; right: 1.5rem;
+    background: none; border: 1px solid rgba(255,255,255,0.2);
+    color: rgba(255,255,255,0.5);
+    width: 36px; height: 36px;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; font-size: 1.1rem;
+    transition: all 0.2s;
+  }
+  .modal-close:hover { border-color: var(--white); color: var(--white); }
+
+  .modal-body { padding: 2.5rem; }
+
+  .modal-section { margin-bottom: 2rem; }
+  .modal-section:last-child { margin-bottom: 0; }
+
+  .modal-section-label {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-bottom: 0.75rem;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .modal-section-label::after {
+    content: '';
+    display: block; height: 1px; flex: 1;
+    background: var(--border);
+  }
+
+  .modal-overview {
+    font-size: 0.95rem;
+    line-height: 1.75;
+    color: #333;
+  }
+
+  .modal-highlights {
+    list-style: none;
+    display: flex; flex-direction: column; gap: 0.75rem;
+  }
+  .modal-highlights li {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: #333;
+    padding-left: 1.5rem;
+    position: relative;
+  }
+  .modal-highlights li::before {
+    content: '→';
+    position: absolute; left: 0;
+    color: var(--mid); font-size: 0.75rem;
+    top: 0.15rem;
+  }
+
+  .modal-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin-bottom: 2rem;
+  }
+  .modal-stat {
+    background: var(--white);
+    padding: 1.25rem;
+    text-align: center;
+  }
+  .modal-stat-value {
+    font-family: var(--serif);
+    font-size: 1.75rem;
+    display: block;
+    margin-bottom: 0.25rem;
+  }
+  .modal-stat-label {
+    font-family: var(--mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--mid);
+  }
+
+  .modal-tags {
+    display: flex; flex-wrap: wrap; gap: 0.5rem;
+  }
+  .modal-tag {
+    font-family: var(--mono);
+    font-size: 0.62rem;
+    padding: 0.3rem 0.7rem;
+    border: 1px solid var(--black);
+    letter-spacing: 0.05em;
+    color: var(--black);
+  }
+
+  /* CERTIFICATIONS */
+  #certifications {
+    background: var(--white);
+    padding: 7rem 3rem;
+  }
+
+  .cert-list {
+    margin-top: 4rem;
+    display: flex; flex-direction: column; gap: 0;
+  }
+  .cert-item {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    padding: 1.75rem 0;
+    border-bottom: 1px solid var(--border);
+    transition: padding-left 0.2s;
+    cursor: default;
+  }
+  .cert-item:first-child { border-top: 1px solid var(--border); }
+  .cert-item:hover { padding-left: 1rem; }
+
+  .cert-name {
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    margin-bottom: 0.25rem;
+  }
+  .cert-issuer {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--mid);
+    letter-spacing: 0.08em;
+  }
+  .cert-year {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--mid);
+    letter-spacing: 0.1em;
+  }
+  .cert-verify {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    color: var(--mid);
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    display: inline-flex; align-items: center; gap: 0.3rem;
+    margin-top: 0.4rem;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .cert-item:hover .cert-verify { opacity: 1; }
+
+  /* CONTACT */
+  #contact {
+    background: var(--black);
+    color: var(--white);
+    padding: 7rem 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+  #contact .section-eyebrow { color: rgba(255,255,255,0.35); }
+
+  .contact-big {
+    font-family: var(--serif);
+    font-size: clamp(2.5rem, 6vw, 6rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 3rem;
+  }
+
+  .contact-links {
+    display: flex; flex-direction: column; gap: 0;
+    max-width: 560px;
+  }
+  .contact-link {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    text-decoration: none;
+    color: var(--white);
+    font-size: 1rem;
+    transition: padding-left 0.2s;
+  }
+  .contact-link:hover { padding-left: 0.75rem; }
+  .contact-link:first-child { border-top: 1px solid rgba(255,255,255,0.1); }
+  .contact-link-label {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.3);
+    min-width: 100px;
+  }
+  .contact-link-value { color: rgba(255,255,255,0.7); font-size: 0.9rem; }
+  .contact-link-arrow { color: rgba(255,255,255,0.2); font-size: 1.2rem; }
+
+  .contact-decoration {
+    position: absolute; right: 3rem; bottom: 3rem;
+    font-family: var(--serif);
+    font-size: 14rem;
+    color: rgba(255,255,255,0.02);
+    line-height: 1;
+    pointer-events: none; user-select: none;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--black);
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 2rem 3rem;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  footer p {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    color: rgba(255,255,255,0.2);
+    letter-spacing: 0.08em;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+  @keyframes scrollBounce {
+    0%, 100% { transform: translateY(0); opacity: 0.25; }
+    50% { transform: translateY(8px); opacity: 0.5; }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.in-view {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (max-width: 900px) {
+    nav { padding: 1.25rem 1.5rem; }
+    .nav-links { display: none; }
+    #hero { padding: 7rem 1.5rem 3rem; }
+    #about { grid-template-columns: 1fr; gap: 2.5rem; padding: 5rem 1.5rem; }
+    #skills { padding: 5rem 1.5rem; }
+    .skills-grid { grid-template-columns: 1fr; }
+    #experience { padding: 5rem 1.5rem; }
+    .exp-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .exp-sidebar { position: relative; top: auto; }
+    #projects { padding: 5rem 1.5rem; }
+    .projects-grid { grid-template-columns: 1fr; }
+    #certifications { padding: 5rem 1.5rem; }
+    #contact { padding: 5rem 1.5rem; }
+    footer { padding: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">TD · Portfolio</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid-decoration"></div>
+  <div class="hero-number">TD</div>
+
+  <div class="hero-label">Product Manager · QA Engineer · Lagos, Nigeria</div>
+  <h1 class="hero-name">Timothy<br><em>Debo</em></h1>
+  <p class="hero-tagline">Building high-quality digital products that work exactly as intended — from discovery to delivery, and every sprint in between.</p>
+
+  <div class="hero-bottom">
+    <div class="hero-status">
+      <div class="status-dot"></div>
+      Open to PM, QA, Hybrid & Remote roles
+    </div>
+    <div class="hero-scroll">scroll ↓</div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-left reveal">
+    <div class="section-eyebrow">About</div>
+    <h2 class="about-heading">Where strategy meets quality.</h2>
+    <div class="dual-role" style="margin-top: 2.5rem;">
+      <div class="role-tag"><span class="dot"></span>Product Manager</div>
+      <div class="role-tag"><span class="dot"></span>QA Engineer</div>
+    </div>
+  </div>
+  <div class="about-right reveal">
+    <p>I'm a Product Manager and Software QA Engineer with 2+ years of experience driving product strategy, roadmap planning, and cross-functional delivery in fintech and e-commerce environments.</p>
+    <p>My background in quality assurance gives me a unique edge — I approach product decisions with both a strategic lens and an eye for what can go wrong before users ever see it. I've led Agile ceremonies, maintained 150+ user stories in JIRA, and kept defect escape rates under 5%.</p>
+    <p>I'm the Founder of <strong>Kurvis QA</strong>, a quality assurance practice helping startups launch with confidence. Currently pursuing growth in product analytics, OKR-driven roadmapping, and fintech/SaaS environments.</p>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-eyebrow reveal">Capabilities</div>
+  <div class="skills-header reveal">
+    <h2 class="skills-heading">Core<br>competencies.</h2>
+  </div>
+
+  <div class="skills-grid reveal">
+    <div class="skill-cell">
+      <div class="skill-cell-label">01 · Strategy</div>
+      <div class="skill-cell-title">Product Management</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Roadmap Planning</span>
+        <span class="skill-tag">Feature Prioritisation</span>
+        <span class="skill-tag">OKR Definition</span>
+        <span class="skill-tag">Product Discovery</span>
+        <span class="skill-tag">Market Research</span>
+        <span class="skill-tag">Backlog Grooming</span>
+      </div>
+    </div>
+    <div class="skill-cell">
+      <div class="skill-cell-label">02 · Delivery</div>
+      <div class="skill-cell-title">Agile & Scrum</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Sprint Planning</span>
+        <span class="skill-tag">User Story Writing</span>
+        <span class="skill-tag">Acceptance Criteria</span>
+        <span class="skill-tag">Retrospectives</span>
+        <span class="skill-tag">Standups</span>
+        <span class="skill-tag">Stakeholder Mgmt</span>
+      </div>
+    </div>
+    <div class="skill-cell">
+      <div class="skill-cell-label">03 · Quality</div>
+      <div class="skill-cell-title">QA Engineering</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Manual Testing</span>
+        <span class="skill-tag">API Testing</span>
+        <span class="skill-tag">Bug Tracking</span>
+        <span class="skill-tag">Test Case Writing</span>
+        <span class="skill-tag">Exploratory Testing</span>
+        <span class="skill-tag">Cross-browser QA</span>
+      </div>
+    </div>
+    <div class="skill-cell">
+      <div class="skill-cell-label">04 · Research</div>
+      <div class="skill-cell-title">UX & User Research</div>
+      <div class="skill-tags">
+        <span class="skill-tag">User Journey Mapping</span>
+        <span class="skill-tag">Usability Evaluation</span>
+        <span class="skill-tag">WCAG Standards</span>
+        <span class="skill-tag">UI/UX Principles</span>
+        <span class="skill-tag">Wireframing</span>
+      </div>
+    </div>
+    <div class="skill-cell">
+      <div class="skill-cell-label">05 · Data</div>
+      <div class="skill-cell-title">Analytics & Insights</div>
+      <div class="skill-tags">
+        <span class="skill-tag">KPI Tracking</span>
+        <span class="skill-tag">Data-informed Decisions</span>
+        <span class="skill-tag">A/B Testing</span>
+        <span class="skill-tag">SQL (basic)</span>
+      </div>
+    </div>
+    <div class="skill-cell">
+      <div class="skill-cell-label">06 · Tools</div>
+      <div class="skill-cell-title">Tech Stack</div>
+      <div class="skill-tags">
+        <span class="skill-tag">JIRA</span>
+        <span class="skill-tag">Postman</span>
+        <span class="skill-tag">TestRail</span>
+        <span class="skill-tag">BrowserStack</span>
+        <span class="skill-tag">GitHub</span>
+        <span class="skill-tag">Figma</span>
+        <span class="skill-tag">Trello</span>
+        <span class="skill-tag">Chrome DevTools</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-eyebrow reveal">Experience</div>
+  <h2 class="about-heading reveal" style="margin-bottom: 0;">Where I've shipped.</h2>
+
+  <div class="exp-grid">
+    <div class="exp-sidebar reveal">
+      <p style="font-family:var(--mono);font-size:0.65rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--mid);margin-bottom:1.5rem;">Filter by</p>
+      <div class="exp-filters">
+        <button class="exp-filter-btn active" onclick="filterExp('all', this)">All roles</button>
+        <button class="exp-filter-btn" onclick="filterExp('pm', this)">Product Manager</button>
+        <button class="exp-filter-btn" onclick="filterExp('qa', this)">QA / Analyst</button>
+      </div>
+    </div>
+
+    <div class="exp-items">
+      <div class="exp-item visible" data-type="pm">
+        <div class="exp-meta">
+          <div class="exp-company">Karsa Fintech</div>
+          <div class="exp-date">2025 — Present</div>
+        </div>
+        <div class="exp-role"><span>Product Manager · Remote, USA</span></div>
+        <ul class="exp-bullets">
+          <li>Owned the product roadmap for blockchain-integrated transaction features, coordinating monthly release cycles across engineering, QA, and design — achieving a defect escape rate under 5%.</li>
+          <li>Defined and maintained product requirements and acceptance criteria, reducing rework by proactively clarifying edge cases with engineering leads.</li>
+          <li>Led cross-functional Agile ceremonies for a distributed team spanning fintech engineers, UX designers, and compliance stakeholders.</li>
+          <li>Maintained 150+ user stories and test acceptance criteria in JIRA and TestRail with full traceability from requirements to release sign-off.</li>
+        </ul>
+        <div class="exp-tools">
+          <span class="exp-tool">JIRA</span>
+          <span class="exp-tool">Postman</span>
+          <span class="exp-tool">TestRail</span>
+          <span class="exp-tool">GitHub</span>
+          <span class="exp-tool">Chrome DevTools</span>
+        </div>
+      </div>
+
+      <div class="exp-item visible" data-type="pm">
+        <div class="exp-meta">
+          <div class="exp-company">Associate PM — Freelance</div>
+          <div class="exp-date">2024 — Present</div>
+        </div>
+        <div class="exp-role"><span>Product Manager · Remote</span></div>
+        <ul class="exp-bullets">
+          <li>Defined product scope, user stories, and acceptance criteria for multiple e-commerce and fintech app projects, identifying 15+ critical issues before go-live.</li>
+          <li>Conducted end-to-end product validation covering user registration, checkout flows, session management, and payment processing.</li>
+          <li>Ensured consistent cross-platform UX across Chrome, Firefox, Edge, Android, and iOS via BrowserStack compatibility reviews.</li>
+        </ul>
+        <div class="exp-tools">
+          <span class="exp-tool">JIRA</span>
+          <span class="exp-tool">Trello</span>
+          <span class="exp-tool">TestRail</span>
+          <span class="exp-tool">BrowserStack</span>
+        </div>
+      </div>
+
+      <div class="exp-item visible" data-type="qa">
+        <div class="exp-meta">
+          <div class="exp-company">Mines.io Nigeria Ltd</div>
+          <div class="exp-date">Aug 2024 — Feb 2025</div>
+        </div>
+        <div class="exp-role"><span>Product & QA Analyst · Lagos</span></div>
+        <ul class="exp-bullets">
+          <li>Led product validation cycles for 3 internal platform modules, delivering structured defect reports that accelerated resolution by surfacing root causes upfront.</li>
+          <li>Created and maintained detailed product acceptance criteria and test cases; collaborated with senior engineers to verify feature fixes within sprint cycles.</li>
+          <li>Conducted cross-browser and cross-device compatibility validation across Chrome, Firefox, Edge, and multiple OS configurations.</li>
+        </ul>
+        <div class="exp-tools">
+          <span class="exp-tool">JIRA</span>
+          <span class="exp-tool">Chrome DevTools</span>
+        </div>
+      </div>
+
+      <div class="exp-item visible" data-type="qa">
+        <div class="exp-meta">
+          <div class="exp-company">The Bug Detective</div>
+          <div class="exp-date">2024</div>
+        </div>
+        <div class="exp-role"><span>Junior Product Analyst · Remote</span></div>
+        <ul class="exp-bullets">
+          <li>Participated in live product sprints for web applications; identified and documented 20+ product issues including UI responsiveness failures and form validation gaps.</li>
+          <li>Produced structured bug reports with 95%+ first-review acceptance rate and zero re-opens.</li>
+          <li>Contributed to sprint close-out reports and Agile retrospectives, improving acceptance criteria and test coverage iteratively.</li>
+        </ul>
+        <div class="exp-tools">
+          <span class="exp-tool">JIRA</span>
+          <span class="exp-tool">TestRail</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="projectModal" onclick="closeModal(event)">
+  <div class="modal" id="modalBox">
+    <div class="modal-header">
+      <div class="modal-number" id="modalNumber"></div>
+      <div class="modal-title" id="modalTitle"></div>
+      <button class="modal-close" onclick="closeModalDirect()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-stats" id="modalStats"></div>
+      <div class="modal-section">
+        <div class="modal-section-label">Overview</div>
+        <p class="modal-overview" id="modalOverview"></p>
+      </div>
+      <div class="modal-section">
+        <div class="modal-section-label">Key highlights</div>
+        <ul class="modal-highlights" id="modalHighlights"></ul>
+      </div>
+      <div class="modal-section">
+        <div class="modal-section-label">Tags</div>
+        <div class="modal-tags" id="modalTags"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-eyebrow reveal">Projects</div>
+  <h2 class="skills-heading reveal" style="margin-bottom:0;">Key product work.</h2>
+
+  <div class="projects-grid reveal">
+    <div class="project-card" onclick="openModal(0)">
+      <div class="project-number">01</div>
+      <div class="project-title">Blockchain Fintech Platform</div>
+      <div class="project-desc">Managed product delivery for blockchain-integrated transaction features at Karsa Fintech, achieving zero critical production incidents across all releases.</div>
+      <div class="project-tags">
+        <span class="project-tag">Blockchain</span>
+        <span class="project-tag">Fintech</span>
+        <span class="project-tag">PM</span>
+        <span class="project-tag">API Validation</span>
+      </div>
+      <div class="project-card-cta">View details →</div>
+    </div>
+
+    <div class="project-card" onclick="openModal(1)">
+      <div class="project-number">02</div>
+      <div class="project-title">E-commerce Checkout & Payment Flows</div>
+      <div class="project-desc">Scoped and validated checkout and payment user flows for a client e-commerce platform, preventing revenue-impacting failures before go-live.</div>
+      <div class="project-tags">
+        <span class="project-tag">E-commerce</span>
+        <span class="project-tag">UX Validation</span>
+        <span class="project-tag">Cross-browser QA</span>
+      </div>
+      <div class="project-card-cta">View details →</div>
+    </div>
+
+    <div class="project-card" onclick="openModal(2)">
+      <div class="project-number">03</div>
+      <div class="project-title">Fintech Authentication SaaS</div>
+      <div class="project-desc">Defined a traceability matrix linking acceptance criteria to product test cases, resolving all critical auth issues before launch.</div>
+      <div class="project-tags">
+        <span class="project-tag">SaaS</span>
+        <span class="project-tag">Auth Flows</span>
+        <span class="project-tag">Security Testing</span>
+        <span class="project-tag">Traceability</span>
+      </div>
+      <div class="project-card-cta">View details →</div>
+    </div>
+
+    <div class="project-card" onclick="openModal(3)">
+      <div class="project-number">04</div>
+      <div class="project-title">Open-Source Accessibility Bug Bash</div>
+      <div class="project-desc">Documented 12 UI/UX and accessibility issues with reproducible steps, contributing structured reports to a community GitHub test repository.</div>
+      <div class="project-tags">
+        <span class="project-tag">Accessibility</span>
+        <span class="project-tag">WCAG</span>
+        <span class="project-tag">Open Source</span>
+        <span class="project-tag">GitHub</span>
+      </div>
+      <div class="project-card-cta">View details →</div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="section-eyebrow reveal">Credentials</div>
+  <h2 class="about-heading reveal" style="margin-bottom:0;">Certifications.</h2>
+
+  <div class="cert-list reveal">
+    <div class="cert-item">
+      <div>
+        <div class="cert-name">Product Management: An Introduction</div>
+        <div class="cert-issuer">IBM · via Coursera</div>
+        <a href="https://coursera.org/verify/VJDX3D9N7X8R" target="_blank" class="cert-verify">Verify certificate ↗</a>
+      </div>
+      <div class="cert-year">2026</div>
+    </div>
+    <div class="cert-item">
+      <div>
+        <div class="cert-name">Product Management Essentials</div>
+        <div class="cert-issuer">University of Maryland, College Park · via Coursera</div>
+        <a href="https://coursera.org/verify/D2EFRSFMLD04" target="_blank" class="cert-verify">Verify certificate ↗</a>
+      </div>
+      <div class="cert-year">2026</div>
+    </div>
+    <div class="cert-item">
+      <div>
+        <div class="cert-name">Software QA Tester — Full Course</div>
+        <div class="cert-issuer">Udemy · Software Testing Fundamentals</div>
+      </div>
+      <div class="cert-year">2024</div>
+    </div>
+    <div class="cert-item">
+      <div>
+        <div class="cert-name">Manual Testing Certification</div>
+        <div class="cert-issuer">The Bug Detective · Test Planning & Execution</div>
+      </div>
+      <div class="cert-year">2024</div>
+    </div>
+    <div class="cert-item">
+      <div>
+        <div class="cert-name">B.Eng, Engineering</div>
+        <div class="cert-issuer">University of Uyo, Nigeria</div>
+      </div>
+      <div class="cert-year">Education</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-eyebrow reveal">Contact</div>
+  <h2 class="contact-big reveal">Let's build<br><em style="font-style:italic;color:rgba(255,255,255,0.35);">something</em><br>impactful.</h2>
+
+  <div class="contact-links reveal">
+    <a href="mailto:timdebo68@gmail.com" class="contact-link">
+      <span class="contact-link-label">Email</span>
+      <span class="contact-link-value">timdebo68@gmail.com</span>
+      <span class="contact-link-arrow">↗</span>
+    </a>
+    <a href="tel:+2347084685851" class="contact-link">
+      <span class="contact-link-label">Phone</span>
+      <span class="contact-link-value">+234 708 468 5851</span>
+      <span class="contact-link-arrow">↗</span>
+    </a>
+    <a href="https://linkedin.com/in/timothy-debo-019136185" target="_blank" class="contact-link">
+      <span class="contact-link-label">LinkedIn</span>
+      <span class="contact-link-value">linkedin.com/in/timothy-debo-019136185</span>
+      <span class="contact-link-arrow">↗</span>
+    </a>
+    <div class="contact-link" style="cursor:default;">
+      <span class="contact-link-label">Location</span>
+      <span class="contact-link-value">Lagos, Nigeria · Open to Remote & Hybrid</span>
+    </div>
+  </div>
+
+  <div class="contact-decoration">TD</div>
+</section>
+
+<footer>
+  <p>© 2026 Timothy Debo · All rights reserved</p>
+  <p>Product Manager & QA Engineer · Lagos, Nigeria</p>
+</footer>
+
+<script>
+  const projects = [
+    {
+      number: '01',
+      title: 'Blockchain Fintech Platform',
+      overview: 'At Karsa Fintech, I owned the full product roadmap for blockchain-integrated transaction features. This involved coordinating monthly release cycles across engineering, QA, and design teams in a distributed environment. My dual PM + QA background allowed me to bridge the gap between feature delivery and product quality — maintaining zero critical production incidents across all releases.',
+      stats: [
+        { value: '<5%', label: 'Defect Escape Rate' },
+        { value: '0', label: 'Critical Incidents' },
+        { value: '150+', label: 'User Stories Tracked' }
+      ],
+      highlights: [
+        'Owned the product roadmap for blockchain-integrated transaction features, coordinating monthly release cycles across engineering, QA, and design.',
+        'Defined and maintained product requirements and acceptance criteria, eliminating requirement ambiguity during sprint planning and reducing rework.',
+        'Led cross-functional Agile ceremonies (standups, sprint reviews, retrospectives) for a distributed team spanning fintech engineers, UX designers, and compliance stakeholders.',
+        'Collaborated with API teams to validate fintech transaction flows — payment processing, authentication, and blockchain state changes — ensuring product behaviour matched specifications and security compliance standards.',
+        'Maintained 150+ user stories and test acceptance criteria in JIRA and TestRail, providing full traceability from product requirements to release sign-off.'
+      ],
+      tags: ['Blockchain', 'Fintech', 'Product Management', 'API Validation', 'Agile', 'JIRA', 'TestRail', 'Postman', 'GitHub']
+    },
+    {
+      number: '02',
+      title: 'E-commerce Checkout & Payment Flows',
+      overview: 'As a freelance Associate PM, I led end-to-end product validation for a client e-commerce platform focusing on the most critical user journeys — checkout and payment. By catching 10+ critical defects before go-live, the project directly prevented revenue-impacting failures, protecting both user trust and business growth.',
+      stats: [
+        { value: '10+', label: 'Critical Defects Found' },
+        { value: '5', label: 'Browsers Tested' },
+        { value: '0', label: 'Revenue Issues Post-Launch' }
+      ],
+      highlights: [
+        'Defined product scope, user stories, and acceptance criteria for the e-commerce checkout and payment module.',
+        'Identified 15+ critical issues in checkout, payment, and authentication flows before go-live — directly preventing revenue-impacting failures.',
+        'Conducted end-to-end product validation covering user registration, checkout flows, session management, and payment processing.',
+        'Produced structured documentation with expected vs. actual product behaviour for all identified defects.',
+        'Ensured consistent cross-platform UX across Chrome, Firefox, Edge, Android, and iOS using BrowserStack compatibility reviews.'
+      ],
+      tags: ['E-commerce', 'UX Validation', 'Cross-browser QA', 'BrowserStack', 'Checkout Flows', 'JIRA', 'Trello', 'TestRail']
+    },
+    {
+      number: '03',
+      title: 'Fintech Authentication SaaS',
+      overview: 'For a SaaS fintech client, I built a full traceability matrix linking acceptance criteria directly to product test cases. This structured approach surfaced and resolved critical authentication vulnerabilities — including login failures, session timeout bugs, and token expiry issues — before the product reached any end user.',
+      stats: [
+        { value: '100%', label: 'Auth Issues Resolved Pre-Launch' },
+        { value: '3', label: 'Auth Flow Types Covered' },
+        { value: '1', label: 'Traceability Matrix Built' }
+      ],
+      highlights: [
+        'Defined a full traceability matrix linking acceptance criteria to product test cases, ensuring no requirement was left untested.',
+        'Identified and documented critical login flow failures, including incorrect error messages and account lockout edge cases.',
+        'Surfaced session timeout issues where users were not redirected correctly after token expiry.',
+        'Validated token refresh and expiry logic across multiple environments to ensure security compliance.',
+        'Collaborated with engineering to verify all auth issues were resolved before launch sign-off.'
+      ],
+      tags: ['SaaS', 'Auth Flows', 'Security Testing', 'Traceability Matrix', 'Session Management', 'Fintech', 'JIRA', 'TestRail']
+    },
+    {
+      number: '04',
+      title: 'Open-Source Accessibility Bug Bash',
+      overview: 'I participated in a community-driven accessibility bug bash, applying WCAG standards to audit an open-source web product. This project reflects my commitment to inclusive product design and my ability to identify UX issues that go beyond functional testing — championing the experience of all users, including those with disabilities.',
+      stats: [
+        { value: '12', label: 'Issues Documented' },
+        { value: '100%', label: 'WCAG-Referenced Reports' },
+        { value: '1', label: 'GitHub Repo Contributed To' }
+      ],
+      highlights: [
+        'Documented 12 UI/UX and accessibility issues with fully reproducible steps and severity classifications.',
+        'Referenced specific WCAG 2.1 success criteria for each reported issue, making reports actionable for developers.',
+        'Identified keyboard navigation failures, insufficient colour contrast ratios, and missing ARIA labels.',
+        'Contributed all structured reports to a community product test repository on GitHub.',
+        'Collaborated with other community testers to triage and prioritise the most impactful accessibility gaps.'
+      ],
+      tags: ['Accessibility', 'WCAG 2.1', 'Open Source', 'GitHub', 'UX Research', 'Inclusive Design', 'Bug Reporting']
+    }
+  ];
+
+  function openModal(index) {
+    const p = projects[index];
+    document.getElementById('modalNumber').textContent = p.number + ' / 04';
+    document.getElementById('modalTitle').textContent = p.title;
+    document.getElementById('modalOverview').textContent = p.overview;
+
+    const statsEl = document.getElementById('modalStats');
+    statsEl.innerHTML = p.stats.map(s => `
+      <div class="modal-stat">
+        <span class="modal-stat-value">${s.value}</span>
+        <span class="modal-stat-label">${s.label}</span>
+      </div>
+    `).join('');
+
+    const highlightsEl = document.getElementById('modalHighlights');
+    highlightsEl.innerHTML = p.highlights.map(h => `<li>${h}</li>`).join('');
+
+    const tagsEl = document.getElementById('modalTags');
+    tagsEl.innerHTML = p.tags.map(t => `<span class="modal-tag">${t}</span>`).join('');
+
+    document.getElementById('projectModal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal(e) {
+    if (e.target === document.getElementById('projectModal')) closeModalDirect();
+  }
+
+  function closeModalDirect() {
+    document.getElementById('projectModal').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeModalDirect();
+  });
+
+  function filterExp(type, btn) {
+    document.querySelectorAll('.exp-filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.exp-item').forEach(item => {
+      if (type === 'all' || item.dataset.type === type) {
+        item.classList.add('visible');
+      } else {
+        item.classList.remove('visible');
+      }
+    });
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('in-view'), i * 80);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
